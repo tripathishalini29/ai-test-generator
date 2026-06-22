@@ -1,0 +1,206 @@
+.history-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.history-sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.15rem 1.25rem;
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.history-sidebar__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.history-sidebar__title-icon {
+  color: var(--accent-purple);
+}
+
+.history-sidebar__title h3 {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.history-sidebar__clear-btn {
+  background: transparent;
+  border: none;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-red);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: var(--radius-xs);
+  transition: all var(--transition-fast);
+}
+
+.history-sidebar__clear-btn:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.history-sidebar__content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+/* Empty State */
+.history-sidebar__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--text-muted);
+}
+
+.history-sidebar__empty-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.75rem;
+  opacity: 0.4;
+}
+
+.history-sidebar__empty p {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 0.25rem;
+}
+
+.history-sidebar__empty-sub {
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+/* History List */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  transition: all var(--transition-fast);
+}
+
+.history-item:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(139, 92, 246, 0.2);
+}
+
+.history-item--active {
+  background: rgba(139, 92, 246, 0.06);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: inset 0 0 12px rgba(139, 92, 246, 0.05);
+}
+
+.history-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0; /* Enable truncation for children */
+}
+
+.history-item__snippet {
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.history-item--active .history-item__snippet {
+  color: #fff;
+  font-weight: 600;
+}
+
+.history-item__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.history-item__date {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.history-item__count {
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Category icons row */
+.history-item__categories {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.history-item__cat-badge {
+  font-size: 0.65rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-glass);
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-secondary);
+}
+
+/* Delete Button */
+.history-item__delete-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: var(--radius-xs);
+  opacity: 0;
+  transition: all var(--transition-fast);
+}
+
+.history-item:hover .history-item__delete-btn {
+  opacity: 1;
+}
+
+.history-item__delete-btn:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--accent-red);
+}
+
+@media (max-width: 768px) {
+  .history-item__delete-btn {
+    opacity: 1; /* always show on touch devices */
+  }
+}

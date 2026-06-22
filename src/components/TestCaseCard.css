@@ -1,0 +1,252 @@
+.test-card {
+  padding: 1.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  border-left: 4px solid var(--accent-purple);
+  text-align: left;
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: rgba(13, 13, 26, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  border-right: 1px solid rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.01);
+  box-shadow: var(--shadow-sm);
+  transition: 
+    transform var(--transition-normal) cubic-bezier(0.16, 1, 0.3, 1), 
+    box-shadow var(--transition-normal) cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition-normal);
+}
+
+.test-card:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5), 
+    0 0 24px rgba(139, 92, 246, 0.12);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Category colored borders & glowing drop-shadows on hover */
+.test-card--positive {
+  border-left-color: var(--accent-green);
+}
+.test-card--positive:hover {
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5), 
+    0 0 24px rgba(16, 185, 129, 0.08);
+}
+
+.test-card--negative {
+  border-left-color: var(--accent-red);
+}
+.test-card--negative:hover {
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5), 
+    0 0 24px rgba(239, 68, 68, 0.08);
+}
+
+.test-card--edge {
+  border-left-color: var(--accent-purple);
+}
+.test-card--edge:hover {
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5), 
+    0 0 24px rgba(139, 92, 246, 0.08);
+}
+
+.test-card--boundary {
+  border-left-color: var(--accent-cyan);
+}
+.test-card--boundary:hover {
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.5), 
+    0 0 24px rgba(6, 182, 212, 0.08);
+}
+
+/* Header */
+.test-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.test-card__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.test-card__id {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent-cyan);
+  background: rgba(6, 182, 212, 0.06);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(6, 182, 212, 0.12);
+  letter-spacing: 0.05em;
+}
+
+.test-card__badge-priority {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+}
+
+.test-card__badge-priority--high {
+  background: rgba(239, 68, 68, 0.08);
+  color: #ff6b6b;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+  box-shadow: 0 0 10px rgba(239, 68, 68, 0.05);
+}
+
+.test-card__badge-priority--medium {
+  background: rgba(245, 158, 11, 0.08);
+  color: #fdba74;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.05);
+}
+
+.test-card__badge-priority--low {
+  background: rgba(16, 185, 129, 0.08);
+  color: #6ee7b7;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.05);
+}
+
+/* Copy Button */
+.test-card__copy-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-sm);
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all var(--transition-fast);
+}
+
+.test-card__copy-btn:hover {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.25);
+  color: var(--text-primary);
+  transform: scale(1.03);
+}
+
+.test-card__copy-btn--copied {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.3) !important;
+  color: var(--accent-green) !important;
+}
+
+/* Title & Description */
+.test-card__title {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.4;
+}
+
+.test-card__category-icon {
+  margin-top: 2px;
+  flex-shrink: 0;
+  font-size: 1.15rem;
+}
+
+.test-card__desc {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.test-card__preconditions {
+  font-size: 0.82rem;
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Steps List */
+.test-card__steps-section {
+  font-size: 0.88rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-card__steps-section > strong,
+.test-card__preconditions > strong,
+.test-card__expected > strong {
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 2px;
+}
+
+.test-card__steps-list {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.test-card__step-item {
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Expected Result */
+.test-card__expected {
+  font-size: 0.88rem;
+  background: rgba(139, 92, 246, 0.03);
+  border: 1px solid rgba(139, 92, 246, 0.08);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  color: #fff;
+  line-height: 1.5;
+  box-shadow: inset 0 0 10px rgba(139, 92, 246, 0.02);
+}
+
+/* Tags */
+.test-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.test-card__tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--accent-purple);
+  background: rgba(139, 92, 246, 0.04);
+  padding: 2px 10px;
+  border-radius: 99px;
+  border: 1px solid rgba(139, 92, 246, 0.08);
+  transition: all var(--transition-fast);
+}
+
+.test-card__tag:hover {
+  background: rgba(139, 92, 246, 0.08);
+  border-color: rgba(139, 92, 246, 0.2);
+  color: var(--accent-cyan);
+}
